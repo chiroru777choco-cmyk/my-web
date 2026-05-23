@@ -1,36 +1,355 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <title>株式会社サンプル | コーポレートサイト</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS STRATEGY — 戦略コンサルティング</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- 1. ヘッダー：サイトの一番上の部分 -->
-    <header>
-        <div>株式会社サンプル</div>
-        <nav>
-            <ul>
-                <li>ホーム</li>
-                <li>会社概要</li>
-                <li>サービス</li>
-                <li>お問い合わせ</li>
-            </ul>
-        </nav>
-    </header>
+  <!-- ========================================
+       HEADER
+       役割：グローバルナビゲーション、ブランドロゴ
+       実務では CMS のテンプレートパーツとして分離される
+  ======================================== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
 
-    <!-- 2. メイン：このページの主役・中身 -->
-    <main>
-        <section>
-            <h1>私たちは新しい価値を創造します</h1>
-            <p>ここに会社トップのメインメッセージや紹介文が入ります。</p>
-        </section>
-    </main>
+      <a href="/" class="logo" aria-label="NEXUS STRATEGY トップページへ">
+        <span class="logo-mark" aria-hidden="true">N</span>
+        <span class="logo-text">NEXUS<em>STRATEGY</em></span>
+      </a>
 
-    <!-- 3. フッター：サイトの一番下の部分 -->
-    <footer>
-        <p>&copy; 2026 Sample Inc. All rights reserved.</p>
-    </footer>
+      <nav class="global-nav" aria-label="グローバルナビゲーション">
+        <ul class="nav-list" role="list">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+          <li><a href="#works" class="nav-link">Works</a></li>
+          <li><a href="#insights" class="nav-link">Insights</a></li>
+        </ul>
+        <a href="#contact" class="btn btn--header">お問い合わせ</a>
+      </nav>
 
+      <!-- モバイル用ハンバーガーボタン -->
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="メニューを開く">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+
+    </div>
+
+    <!-- モバイルナビゲーション -->
+    <nav class="mobile-nav" id="mobile-nav" aria-hidden="true">
+      <ul class="mobile-nav-list" role="list">
+        <li><a href="#about" class="mobile-nav-link">About</a></li>
+        <li><a href="#services" class="mobile-nav-link">Services</a></li>
+        <li><a href="#works" class="mobile-nav-link">Works</a></li>
+        <li><a href="#insights" class="mobile-nav-link">Insights</a></li>
+        <li><a href="#contact" class="mobile-nav-link mobile-nav-link--cta">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <!-- ========================================
+       MAIN
+       役割：ページ固有のコンテンツすべて
+       セクションごとに id を振り、URLアンカーとして機能させる
+  ======================================== -->
+  <main id="main-content">
+
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid"></div>
+        <div class="hero-accent hero-accent--1"></div>
+        <div class="hero-accent hero-accent--2"></div>
+      </div>
+      <div class="hero-inner">
+        <p class="hero-eyebrow reveal">Strategic Consulting</p>
+        <h1 class="hero-heading reveal" id="hero-heading">
+          変化を、<br>
+          <em>戦略に変える。</em>
+        </h1>
+        <p class="hero-body reveal">
+          複雑化するビジネス環境において、真に重要な意思決定を支援する。<br>
+          NEXUS STRATEGYは、経営の本質に向き合い続けます。
+        </p>
+        <div class="hero-actions reveal">
+          <a href="#services" class="btn btn--primary">私たちのサービス</a>
+          <a href="#works" class="btn btn--ghost">実績を見る</a>
+        </div>
+        <div class="hero-stats reveal" aria-label="実績数値">
+          <div class="stat">
+            <span class="stat-number" data-target="320">0</span><span class="stat-unit">+</span>
+            <span class="stat-label">支援企業数</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat">
+            <span class="stat-number" data-target="18">0</span><span class="stat-unit">年</span>
+            <span class="stat-label">業界経験</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat">
+            <span class="stat-number" data-target="94">0</span><span class="stat-unit">%</span>
+            <span class="stat-label">顧客継続率</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-content">
+            <p class="section-label reveal">About us</p>
+            <h2 class="section-heading reveal" id="about-heading">
+              経営の本質に、<br>誠実に向き合う。
+            </h2>
+            <p class="section-body reveal">
+              2006年の創業以来、私たちは「正しい問いを立てること」を最重要課題と位置づけてきました。戦略立案から実行支援まで、クライアントと共に走り続けることで、持続的な価値創造を実現します。
+            </p>
+            <p class="section-body reveal">
+              私たちが大切にするのは、短期的な成果よりも、組織に根付く変化の力。それが長期的な競争優位の源泉だと信じています。
+            </p>
+            <a href="#" class="link-arrow reveal">私たちのミッション <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="about-visual reveal" aria-hidden="true">
+            <div class="visual-card visual-card--1">
+              <span class="visual-label">アプローチ</span>
+              <p class="visual-text">Fact-based<br>Hypothesis-driven</p>
+            </div>
+            <div class="visual-card visual-card--2">
+              <span class="visual-label">専門領域</span>
+              <p class="visual-text">Strategy<br>Organization<br>Digital</p>
+            </div>
+            <div class="visual-card visual-card--3">
+              <span class="visual-label">クライアント規模</span>
+              <p class="visual-text">上場企業〜<br>スタートアップ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services section section--dark" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header-centered">
+          <p class="section-label reveal">Services</p>
+          <h2 class="section-heading reveal" id="services-heading">サービス領域</h2>
+        </div>
+        <ul class="services-grid" role="list">
+          <li class="service-card reveal" tabindex="0">
+            <span class="service-number" aria-hidden="true">01</span>
+            <h3 class="service-title">経営戦略</h3>
+            <p class="service-body">中長期経営計画の策定から事業ポートフォリオの最適化まで。データに基づく意思決定支援と実行計画の立案を行います。</p>
+            <a href="#" class="service-link" aria-label="経営戦略の詳細を見る">詳細を見る <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="service-card reveal" tabindex="0">
+            <span class="service-number" aria-hidden="true">02</span>
+            <h3 class="service-title">組織・人事</h3>
+            <p class="service-body">組織設計、タレントマネジメント、カルチャー変革。人と組織のポテンシャルを最大化する包括的なアプローチを提供します。</p>
+            <a href="#" class="service-link" aria-label="組織・人事の詳細を見る">詳細を見る <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="service-card reveal" tabindex="0">
+            <span class="service-number" aria-hidden="true">03</span>
+            <h3 class="service-title">デジタル変革</h3>
+            <p class="service-body">DX戦略の立案から推進体制の構築まで。テクノロジーを競争優位の源泉に変えるための変革プログラムを設計します。</p>
+            <a href="#" class="service-link" aria-label="デジタル変革の詳細を見る">詳細を見る <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="service-card reveal" tabindex="0">
+            <span class="service-number" aria-hidden="true">04</span>
+            <h3 class="service-title">M&A アドバイザリー</h3>
+            <p class="service-body">戦略的M&Aの計画策定、デューデリジェンス支援、PMI（統合後マネジメント）まで、M&Aのフルサイクルをサポートします。</p>
+            <a href="#" class="service-link" aria-label="M&Aアドバイザリーの詳細を見る">詳細を見る <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Works Section -->
+    <section class="works section" id="works" aria-labelledby="works-heading">
+      <div class="container">
+        <div class="works-header">
+          <div>
+            <p class="section-label reveal">Works</p>
+            <h2 class="section-heading reveal" id="works-heading">支援実績</h2>
+          </div>
+          <a href="#" class="btn btn--outline reveal">すべての実績</a>
+        </div>
+        <div class="works-grid">
+          <article class="work-card reveal" aria-label="製造業大手 グローバル戦略再構築">
+            <div class="work-card-inner">
+              <div class="work-meta">
+                <span class="work-tag">経営戦略</span>
+                <span class="work-industry">製造業</span>
+              </div>
+              <h3 class="work-title">グローバル戦略の再構築と新興市場参入</h3>
+              <p class="work-body">売上高1兆円超の製造業大手に対し、アジア新興市場への参入戦略を3ヶ月で策定。初年度から黒字化を達成。</p>
+              <div class="work-result">
+                <span class="work-result-label">成果</span>
+                <span class="work-result-value">売上 +42%（3年）</span>
+              </div>
+            </div>
+          </article>
+          <article class="work-card reveal" aria-label="金融機関 デジタル変革">
+            <div class="work-card-inner">
+              <div class="work-meta">
+                <span class="work-tag">デジタル変革</span>
+                <span class="work-industry">金融</span>
+              </div>
+              <h3 class="work-title">メガバンクにおけるDX推進体制の構築</h3>
+              <p class="work-body">全社横断DX組織の設計から、デジタル人材育成プログラムの構築まで。2年間の伴走型支援を実施。</p>
+              <div class="work-result">
+                <span class="work-result-label">成果</span>
+                <span class="work-result-value">業務効率 +35%</span>
+              </div>
+            </div>
+          </article>
+          <article class="work-card reveal" aria-label="スタートアップ PMI支援">
+            <div class="work-card-inner">
+              <div class="work-meta">
+                <span class="work-tag">M&A アドバイザリー</span>
+                <span class="work-industry">IT・テック</span>
+              </div>
+              <h3 class="work-title">買収後100日間の統合計画設計と実行支援</h3>
+              <p class="work-body">時価総額500億円規模のスタートアップ買収後のPMIを支援。カルチャー統合と組織設計を同時進行で推進。</p>
+              <div class="work-result">
+                <span class="work-result-label">成果</span>
+                <span class="work-result-value">離職率 -60%</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Insights Section -->
+    <section class="insights section section--dark" id="insights" aria-labelledby="insights-heading">
+      <div class="container">
+        <div class="works-header">
+          <div>
+            <p class="section-label reveal">Insights</p>
+            <h2 class="section-heading reveal" id="insights-heading">最新インサイト</h2>
+          </div>
+          <a href="#" class="btn btn--outline reveal">すべての記事</a>
+        </div>
+        <div class="insights-list">
+          <article class="insight-item reveal">
+            <div class="insight-meta">
+              <time class="insight-date" datetime="2026-05-10">2026.05.10</time>
+              <span class="insight-tag">経営戦略</span>
+            </div>
+            <h3 class="insight-title"><a href="#">生成AI時代における経営戦略の再定義：3つのシフトポイント</a></h3>
+          </article>
+          <article class="insight-item reveal">
+            <div class="insight-meta">
+              <time class="insight-date" datetime="2026-04-22">2026.04.22</time>
+              <span class="insight-tag">組織・人事</span>
+            </div>
+            <h3 class="insight-title"><a href="#">なぜ優秀な人材ほど離職するのか——エンゲージメントの本質を問い直す</a></h3>
+          </article>
+          <article class="insight-item reveal">
+            <div class="insight-meta">
+              <time class="insight-date" datetime="2026-03-15">2026.03.15</time>
+              <span class="insight-tag">デジタル変革</span>
+            </div>
+            <h3 class="insight-title"><a href="#">DX「失敗の本質」——組織変革を阻む7つの構造的課題</a></h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-inner reveal">
+          <p class="section-label">Contact</p>
+          <h2 class="section-heading" id="contact-heading">
+            まずは、対話から。
+          </h2>
+          <p class="contact-body">
+            経営課題のご相談、サービスへのご質問、採用に関するお問い合わせなど、<br>
+            どのような内容でもお気軽にご連絡ください。
+          </p>
+          <div class="contact-actions">
+            <a href="mailto:contact@nexus-strategy.jp" class="btn btn--primary btn--large">
+              お問い合わせフォーム
+            </a>
+            <p class="contact-note">通常2営業日以内にご返信いたします</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ========================================
+       FOOTER
+       役割：サイト全体の補足情報、法的リンク、著作権表記
+       実務では全ページ共通テンプレートとして管理される
+  ======================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+        <a href="/" class="logo logo--footer" aria-label="NEXUS STRATEGY トップページへ">
+          <span class="logo-mark" aria-hidden="true">N</span>
+          <span class="logo-text">NEXUS<em>STRATEGY</em></span>
+        </a>
+        <p class="footer-tagline">変化を、戦略に変える。</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="フッターナビゲーション">
+        <div class="footer-nav-group">
+          <p class="footer-nav-title">Services</p>
+          <ul role="list">
+            <li><a href="#">経営戦略</a></li>
+            <li><a href="#">組織・人事</a></li>
+            <li><a href="#">デジタル変革</a></li>
+            <li><a href="#">M&Aアドバイザリー</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-group">
+          <p class="footer-nav-title">Company</p>
+          <ul role="list">
+            <li><a href="#">About</a></li>
+            <li><a href="#">Members</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">News</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-group">
+          <p class="footer-nav-title">Resources</p>
+          <ul role="list">
+            <li><a href="#">Insights</a></li>
+            <li><a href="#">Case Studies</a></li>
+            <li><a href="#">Research</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </nav>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p class="copyright">
+        <small>&copy; 2026 NEXUS STRATEGY Inc. All rights reserved.</small>
+      </p>
+      <ul class="footer-legal" role="list">
+        <li><a href="#">プライバシーポリシー</a></li>
+        <li><a href="#">利用規約</a></li>
+        <li><a href="#">サイトマップ</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
 </body>
 </html>
